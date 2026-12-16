@@ -1,0 +1,22 @@
+{
+  "_comment": "What a healthy log from this test vehicle should look like. The analyzer checks every log against this. max_jump = biggest believable change between two frames in a row.",
+  "messages": {
+    "ENGINE_DATA":   {"period_ms": 10},
+    "VEHICLE_SPEED": {"period_ms": 20},
+    "BRAKE_DATA":    {"period_ms": 20},
+    "ADAS_STATUS":   {"period_ms": 50},
+    "BATTERY_DATA":  {"period_ms": 100}
+  },
+  "signals": {
+    "EngineRPM":      {"min": 600,  "max": 7000, "max_jump": 500,  "stuck_window_s": 5},
+    "CoolantTemp":    {"min": -30,  "max": 115,  "max_jump": 3,    "stuck_window_s": null},
+    "ThrottlePos":    {"min": 0,    "max": 100,  "max_jump": null, "stuck_window_s": null},
+    "VehicleSpeed":   {"min": 0,    "max": 200,  "max_jump": 5,    "stuck_window_s": null},
+    "BrakePressure":  {"min": 0,    "max": 180,  "max_jump": null, "stuck_window_s": null},
+    "LeadDistance":   {"min": 0,    "max": 250,  "max_jump": null, "stuck_window_s": null},
+    "BatteryVoltage": {"min": 11.5, "max": 15.0, "max_jump": null, "stuck_window_s": null}
+  },
+  "dropout_factor": 3,
+  "rate_window_s": 5,
+  "rate_tolerance": 0.5
+}
